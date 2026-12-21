@@ -1,0 +1,72 @@
+/* Hand-written header and phone-menu rules on top of design.css, as on logistics.tradeling.com. */
+
+/* ---- Header hover states, as on tradeling.com (the same rules as the Tradeling Ads site) ----
+   (#app in the selectors so these win over the design's style-hover rules.) */
+
+/* Top bar: the current business (Distribution) is underlined, as on the current site (2px, #e5e5e5). An inset shadow
+   draws it inside the 44px tab, so the bar's height does not change. */
+#app header nav > a[aria-current="page"] { box-shadow: inset 0 -2px 0 #e5e5e5 !important; }
+/* Top bar links: a dark full-height tab on hover. */
+#app header nav > a { transition: background-color 150ms cubic-bezier(.2,.6,.2,1), color 150ms cubic-bezier(.2,.6,.2,1) !important; }
+#app header nav > a:hover,
+#app header nav > a:focus-visible { background: var(--secondary-900) !important; color: #fff !important; }
+/* Market and language selectors: full-height tabs instead of pills, no background at rest (the design gives them a
+   light one), dark while hovered or open. */
+#app header button[aria-haspopup] { height: 44px !important; border-radius: 0 !important; padding: 0 16px !important; background: transparent !important; }
+#app header button[aria-haspopup]:hover,
+#app header button[aria-haspopup][aria-expanded="true"] { background: var(--secondary-900) !important; }
+
+/* Main bar (Services and section links): a dark rounded background on hover, same weight (no layout shift). */
+#app [style*="position:sticky"] nav > a,
+#app [style*="position:sticky"] nav > div > button { border-radius: 8px; transition: background-color 150ms cubic-bezier(.2,.6,.2,1); }
+#app [style*="position:sticky"] nav > a:hover,
+#app [style*="position:sticky"] nav > a:focus-visible,
+#app [style*="position:sticky"] nav > div > button:hover,
+#app [style*="position:sticky"] nav > div > button[aria-expanded="true"] { background: var(--secondary-900) !important; }
+#app [style*="position:sticky"] nav > a,
+#app [style*="position:sticky"] nav > div > button { height: 44px !important; font-weight: 400 !important; }
+
+/* Market and language menus: a light grey background on hover instead of bold text; the selected item has no hover. */
+#app header a[role="menuitemradio"] { transition: background-color 150ms cubic-bezier(.2,.6,.2,1); }
+#app header a[role="menuitemradio"]:not([aria-checked="true"]):hover,
+#app header a[role="menuitemradio"]:not([aria-checked="true"]):focus-visible { background: var(--gray-50) !important; font-weight: 400 !important; }
+
+/* ---- Button sizes ---- */
+/* Header call to action: 44px, the same height as the navigation items beside it (the design has 48px). */
+#app [style*="position:sticky"] a[style*="display:var(--dcta)"] { height: 44px !important; }
+/* Large buttons (--btn-lg): 52px instead of the design's 56px. Phones keep the design's 48px. */
+@media (min-width: 641px) { :root { --btn-lg: 52px; } }
+
+/* ---- Phones and tablets (the design's mobile header, up to 1024px) ---- */
+@media (max-width: 1024px) {
+  /* Top bar: no side padding, so the business tabs scroll edge to edge (each tab keeps its own 20px padding). */
+  #app header > div { padding-left: 0 !important; padding-right: 0 !important; }
+}
+
+/* ---- Phone menu: opens over the page ----
+   The design puts the menu inside the sticky navigation bar, so opening it pushed the page down. It now hangs from
+   the bar (as tall as its content), with a dark see-through layer over the rest of the page; tapping the layer
+   closes the menu (data-mob-backdrop / data-mob-panel in site/design/header.html). */
+#app [data-mob-backdrop] {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  background: rgba(0, 28, 40, .6);
+  cursor: pointer;
+  animation: mob-fade 150ms cubic-bezier(.2,.6,.2,1);
+}
+#app [data-mob-panel] {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  /* Room for the top bar and the navigation bar above it; the menu scrolls inside when longer. */
+  max-height: calc(100dvh - 120px) !important;
+  box-shadow: 0 16px 40px -12px rgba(0, 28, 40, .5);
+}
+/* The page behind stays put while the menu is open. */
+html:has(#app [data-mob-backdrop]) { overflow: hidden; }
+@keyframes mob-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #app [data-mob-backdrop] { animation: none; } }

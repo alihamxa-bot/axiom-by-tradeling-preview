@@ -1,0 +1,47 @@
+name: Deploy preview to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: [site/**, .github/workflows/pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the preview is safe to publish
+        run: |
+          set -e
+          # No analytics.
+          if grep -rIlE 'googletagmanager|GTM-5MPQK6P' site; then echo "Tag Manager found"; exit 1; fi
+          # Not indexed: every page has noindex, robots.txt disallows everything, no sitemap, no live canonical URLs.
+          find site -name '*.html' -print0 | while IFS= read -r -d '' f; do
+            grep -q '<meta name="robots" content="noindex,nofollow">' "$f" || { echo "$f has no noindex"; exit 1; }
+          done
+          grep -qx 'Disallow: /' site/robots.txt
+          test ! -e site/sitemap.xml
+          if grep -rIl --include='*.html' 'https://distribution.tradeling.com' site; then echo "Live URLs found"; exit 1; fi
+          # No reCAPTCHA and no lead sent: the contact form code is the preview's, with no API call.
+          if grep -rIlE 'recaptcha/api\.js|google\.com/recaptcha' site; then echo "reCAPTCHA found"; exit 1; fi
+          if grep -rIlE "[\"'\`]/api/" site; then echo "API call found"; exit 1; fi
+          for f in site/locales/*.js; do grep -q 'preview: no reCAPTCHA' "$f" || { echo "$f is not the preview build"; exit 1; }; done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
