@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuilds the preview in site/ from a commit of the private source repo alihamxa-bot/axiom-by-tradeling.
+# Rebuilds the preview in site/ from a commit of the private source repo tradeling/axiom-by-tradeling.
 #
 #   scripts/build-preview.sh [ref]        ref: branch, tag or SHA (default: stage)
 #
@@ -8,7 +8,7 @@
 set -euo pipefail
 
 REF="${1:-stage}"
-SOURCE_REPO="alihamxa-bot/axiom-by-tradeling"
+SOURCE_REPO="tradeling/axiom-by-tradeling"
 PAGES_URL="https://alihamxa-bot.github.io/axiom-by-tradeling-preview"
 BASE="/axiom-by-tradeling-preview"
 SLUGS=(ae-en ae-ar sa-en sa-ar)

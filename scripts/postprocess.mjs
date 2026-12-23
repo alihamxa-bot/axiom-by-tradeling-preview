@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Turns the Axiom by Tradeling page build (alihamxa-bot/axiom-by-tradeling: apps/web/public/ plus the pre-rendered
+// Turns the Axiom by Tradeling page build (tradeling/axiom-by-tradeling: apps/web/public/ plus the pre-rendered
 // apps/web/site/pages/, laid out by scripts/build-preview.sh) into a safe-to-share GitHub Pages preview, in place:
 //
 //   node scripts/postprocess.mjs <dir> [base] [pages url]

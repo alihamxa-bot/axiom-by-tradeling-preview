@@ -10,7 +10,7 @@ live site (distribution.tradeling.com) and is not maintained as one. Partner quo
 | UAE    | https://alihamxa-bot.github.io/axiom-by-tradeling-preview/ae-en/ | https://alihamxa-bot.github.io/axiom-by-tradeling-preview/ae-ar/ |
 | KSA    | https://alihamxa-bot.github.io/axiom-by-tradeling-preview/sa-en/ | https://alihamxa-bot.github.io/axiom-by-tradeling-preview/sa-ar/ |
 
-This repo holds only the built pages (`site/`), built from the private source repo `alihamxa-bot/axiom-by-tradeling`
+This repo holds only the built pages (`site/`), built from the private source repo `tradeling/axiom-by-tradeling`
 at the commit in `SOURCE_COMMIT`. No server code, no secrets.
 
 ## What differs from the real site
